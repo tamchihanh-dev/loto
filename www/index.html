@@ -154,7 +154,32 @@
         .ticket-cell.blank { background: #f0f0f0; }
       }
     </style>
-  </head>
+  <script>
+const LOTO_FUN_INTROS = [
+  "Số tiếp theo gọi tên ai đây, chuẩn bị bút và vé lên nào!",
+  "Nhẹ nhàng mà chắc tay, số sau đây có làm ai giật mình không!",
+  "Dò kỹ từng hàng nghe bà con, lệch một ly là trễ kèo vui!",
+  "Vô số mới đây, ai đang nín thở chờ tới số của mình giơ tay!"
+];
+const LOTO_FUN_NUMBERS = {
+  1: "Số 01, mở hàng khai trương cho khởi đầu suôn sẻ!",
+  11: "Số 11, hai cây thẳng tắp, dò nhanh kẻo lọt sổ!",
+  22: "Số 22, đôi vịt xinh xinh, ai có đôi này thì cười tươi lên!",
+  33: "Số 33, ba mươi ba, rao nghe rộn ràng cả quán!",
+  44: "Số 44, bốn mươi bốn, dò cho thật chuẩn đừng nhìn nhầm!",
+  55: "Số 55, năm mươi lăm, sắp chạm đích lớn rồi đây!",
+  60: "Số 60, số chót bảng vàng, ai đủ hàng thì hô to lên nào!"
+};
+let lotoFunCounter = 0;
+function buildFunnyLotoCall(num, labelText) {
+  const n = Number(num);
+  if (LOTO_FUN_NUMBERS[n]) return LOTO_FUN_NUMBERS[n];
+  const intro = LOTO_FUN_INTROS[lotoFunCounter % LOTO_FUN_INTROS.length];
+  lotoFunCounter += 1;
+  return labelText ? (intro + " " + labelText) : (intro + " Số " + n + "!");
+}
+</script>
+</head>
   <body>
     <main class="app">
       <header>
